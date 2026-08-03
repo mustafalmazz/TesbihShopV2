@@ -1,0 +1,208 @@
+@{
+    var cities = new[] { "İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Gaziantep", "Trabzon", "Erzurum", "Diğer" };
+}
+
+<div class="wrap">
+    <nav class="crumbs" aria-label="Yol izi">
+        <a href="/">Ana sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Ödeme</span>
+    </nav>
+</div>
+
+<section class="checkout" data-checkout>
+    <div class="wrap">
+
+        <!-- ================================================ İLERLEME -->
+        <ol class="steps" aria-label="Ödeme adımları">
+            <li class="steps__item is-current" data-step-marker="1">
+                <span class="steps__num mono">1</span>
+                <span class="steps__label">Bilgiler</span>
+            </li>
+            <li class="steps__item" data-step-marker="2">
+                <span class="steps__num mono">2</span>
+                <span class="steps__label">Teslimat</span>
+            </li>
+            <li class="steps__item" data-step-marker="3">
+                <span class="steps__num mono">3</span>
+                <span class="steps__label">Özet</span>
+            </li>
+        </ol>
+
+        <div class="checkout__grid">
+            <form class="checkout__form" novalidate data-checkout-form>
+
+                <!-- ============================================= ADIM 1 -->
+                <fieldset class="step" data-step="1">
+                    <legend class="step__title">Sizi nasıl bulalım?</legend>
+                    <p class="step__hint">Sipariş durumunu bu bilgilerle iletiyoruz.</p>
+
+                    <div class="form-grid form-grid--2">
+                        <div class="field">
+                            <label class="field__label" for="fullName">Ad Soyad</label>
+                            <input class="field__input" type="text" id="fullName" name="fullName"
+                                   autocomplete="name" data-validate="name" />
+                            <p class="field__error" data-error>Ad ve soyadınızı yazın, en az iki kelime olmalı.</p>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label" for="phone">Telefon</label>
+                            <input class="field__input" type="tel" id="phone" name="phone"
+                                   inputmode="numeric" autocomplete="tel" placeholder="5XX XXX XX XX"
+                                   data-validate="phone" />
+                            <p class="field__error" data-error>Telefon numarası 10 haneli olmalı, başına 0 koymayın.</p>
+                        </div>
+
+                        <div class="field field--full">
+                            <label class="field__label" for="email">E-posta</label>
+                            <input class="field__input" type="email" id="email" name="email"
+                                   autocomplete="email" placeholder="ad@ornek.com" data-validate="email" />
+                            <p class="field__error" data-error>E-posta adresinde @@ ve alan adı olmalı. Örnek: ad@@ornek.com</p>
+                        </div>
+                    </div>
+
+                    <div class="step__nav">
+                        <a class="btn btn--ghost" href="/koleksiyon">Alışverişe dön</a>
+                        <button class="btn btn--primary" type="button" data-step-next>Teslimata geç</button>
+                    </div>
+                </fieldset>
+
+                <!-- ============================================= ADIM 2 -->
+                <fieldset class="step" data-step="2" hidden>
+                    <legend class="step__title">Nereye gönderelim?</legend>
+                    <p class="step__hint">Kadife kese ve varsa sertifika aynı kutuda gider.</p>
+
+                    <div class="form-grid form-grid--2">
+                        <div class="field">
+                            <label class="field__label" for="city">İl</label>
+                            <select class="field__select" id="city" name="city" data-validate="required">
+                                <option value="">Seçin</option>
+                                @foreach (var c in cities)
+                                {
+                                    <option value="@c">@c</option>
+                                }
+                            </select>
+                            <p class="field__error" data-error>Listeden bir il seçin.</p>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label" for="district">İlçe</label>
+                            <input class="field__input" type="text" id="district" name="district"
+                                   autocomplete="address-level2" data-validate="required" />
+                            <p class="field__error" data-error>İlçe adını yazın.</p>
+                        </div>
+
+                        <div class="field field--full">
+                            <label class="field__label" for="address">Açık adres</label>
+                            <textarea class="field__textarea" id="address" name="address" rows="3"
+                                      autocomplete="street-address" data-validate="address"
+                                      placeholder="Mahalle, cadde, sokak, bina ve daire no"></textarea>
+                            <p class="field__error" data-error>Adres en az 15 karakter olmalı; sokak ve bina numarasını da yazın.</p>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label" for="zip">Posta kodu <span class="muted">(isteğe bağlı)</span></label>
+                            <input class="field__input" type="text" id="zip" name="zip"
+                                   inputmode="numeric" maxlength="5" autocomplete="postal-code" data-validate="zip" />
+                            <p class="field__error" data-error>Posta kodu 5 haneli olmalı ya da boş bırakılmalı.</p>
+                        </div>
+                    </div>
+
+                    <fieldset class="ship-opts">
+                        <legend class="field__label">Kargo</legend>
+                        <label class="choice">
+                            <input type="radio" name="shipping" value="standart" checked />
+                            <span>
+                                <span class="choice__title">Standart kargo</span>
+                                <span class="choice__desc">İstanbul içi ertesi gün, diğer illere 2–3 iş günü.</span>
+                            </span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="shipping" value="kurye" />
+                            <span>
+                                <span class="choice__title">İstanbul içi kurye — 150 ₺</span>
+                                <span class="choice__desc">16.00'dan önceki siparişler aynı gün elinizde.</span>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <div class="step__nav">
+                        <button class="btn btn--ghost" type="button" data-step-prev>Geri</button>
+                        <button class="btn btn--primary" type="button" data-step-next>Özete geç</button>
+                    </div>
+                </fieldset>
+
+                <!-- ============================================= ADIM 3 -->
+                <fieldset class="step" data-step="3" hidden>
+                    <legend class="step__title">Son kontrol</legend>
+                    <p class="step__hint">Bilgileri değiştirmek için ilgili adıma dönebilirsiniz.</p>
+
+                    <div class="review">
+                        <div class="review__block">
+                            <h3 class="review__title">Bilgiler</h3>
+                            <button class="review__edit" type="button" data-goto-step="1">Değiştir</button>
+                            <dl class="review__list" data-review-contact></dl>
+                        </div>
+
+                        <div class="review__block">
+                            <h3 class="review__title">Teslimat</h3>
+                            <button class="review__edit" type="button" data-goto-step="2">Değiştir</button>
+                            <dl class="review__list" data-review-shipping></dl>
+                        </div>
+
+                        <div class="review__block">
+                            <h3 class="review__title">Sepet</h3>
+                            <a class="review__edit" href="#" data-open-cart>Düzenle</a>
+                            <div data-review-lines></div>
+                        </div>
+                    </div>
+
+                    <div class="demo-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 8v5" stroke-linecap="round" />
+                            <circle cx="12" cy="16.2" r="0.9" fill="currentColor" stroke="none" />
+                        </svg>
+                        <p><b>Bu bir demo — gerçek ödeme alınmaz.</b> Kart bilgisi istenmiyor, sipariş kaydedilmiyor.</p>
+                    </div>
+
+                    <div class="step__nav">
+                        <button class="btn btn--ghost" type="button" data-step-prev>Geri</button>
+                        <button class="btn btn--primary" type="submit" data-place-order>Siparişi tamamla</button>
+                    </div>
+                </fieldset>
+            </form>
+
+            <!-- ============================================ ÖZET KUTUSU -->
+            <aside class="summary" aria-label="Sipariş özeti">
+                <h2 class="summary__title">Sipariş özeti</h2>
+                <div class="summary__lines" data-summary-lines></div>
+                <div class="totals">
+                    <div class="totals__row">
+                        <span>Ara toplam</span>
+                        <span data-cart-subtotal>0 ₺</span>
+                    </div>
+                    <div class="totals__row">
+                        <span>Kargo</span>
+                        <span data-cart-shipping>—</span>
+                    </div>
+                    <div class="totals__row totals__row--grand">
+                        <span>Toplam</span>
+                        <b data-cart-total>0 ₺</b>
+                    </div>
+                </div>
+                <p class="summary__note mono">2.500 ₺ üzeri kargo bedava</p>
+            </aside>
+        </div>
+
+        <div class="empty" data-checkout-empty hidden>
+            <h3>Sepetiniz boş.</h3>
+            <p>Ödeme adımına geçmek için sepete en az bir parça eklemeniz gerekiyor.</p>
+            <a class="btn btn--primary" href="/koleksiyon">Koleksiyonu gör</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/checkout.js" asp-append-version="true"></script>
+}

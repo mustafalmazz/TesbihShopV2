@@ -1,0 +1,99 @@
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">İletişim</span>
+                <h1>Atölyeye gelin ya da yazın</h1>
+                <p>Kalpakçılar Caddesi'ndeyiz. Gelmeden önce arayın, tezgâhta olalım.</p>
+            </div>
+        </div>
+
+        <div class="contact">
+            <form class="contact__form" novalidate data-contact-form>
+                <div class="form-grid form-grid--2">
+                    <div class="field">
+                        <label class="field__label" for="cName">Ad Soyad</label>
+                        <input class="field__input" type="text" id="cName" autocomplete="name" data-validate="name" />
+                        <p class="field__error" data-error>Ad ve soyadınızı yazın, en az iki kelime olmalı.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="cPhone">Telefon</label>
+                        <input class="field__input" type="tel" id="cPhone" inputmode="numeric"
+                               autocomplete="tel" placeholder="5XX XXX XX XX" data-validate="phone" />
+                        <p class="field__error" data-error>Telefon numarası 10 haneli olmalı, başına 0 koymayın.</p>
+                    </div>
+
+                    <div class="field field--full">
+                        <label class="field__label" for="cMessage">Mesajınız</label>
+                        <textarea class="field__textarea" id="cMessage" rows="5" data-validate="message"
+                                  placeholder="Hangi malzemeyi, kaç daneyi ve hangi çapı aradığınızı yazarsanız daha hızlı dönebiliriz."></textarea>
+                        <p class="field__error" data-error>Mesaj en az 20 karakter olmalı.</p>
+                    </div>
+                </div>
+
+                <button class="btn btn--primary" type="submit">Mesajı gönder</button>
+                <p class="field__hint" style="margin-top: var(--s-12)">
+                    Bu bir demo — form gerçekten gönderilmez.
+                </p>
+            </form>
+
+            <aside class="contact__side">
+                <div class="contact__card">
+                    <h2 class="contact__title">Atölye</h2>
+                    <p>
+                        Kapalıçarşı, Kalpakçılar Caddesi No: 000<br />
+                        Beyazıt / Fatih, İstanbul
+                    </p>
+                    <p class="mono muted" style="margin-top: var(--s-12)">
+                        Pazartesi–Cumartesi 09.30–19.00<br />
+                        Pazar kapalı
+                    </p>
+                </div>
+
+                <div class="contact__card">
+                    <h2 class="contact__title">Doğrudan</h2>
+                    <ul class="stack">
+                        <li><a class="contact__link" href="tel:+902125110000">0212 511 00 00</a></li>
+                        <li><a class="contact__link" href="https://wa.me/905551112233" target="_blank" rel="noopener">WhatsApp — 0555 111 22 33</a></li>
+                        <li><a class="contact__link" href="mailto:atolye@tesbihdemo.test">atolye@tesbihdemo.test</a></li>
+                    </ul>
+                </div>
+
+                <div class="map" role="img" aria-label="Atölyenin Kapalıçarşı içindeki konumunu gösteren şematik harita">
+                    <svg viewBox="0 0 600 380" class="map__svg">
+                        <rect width="600" height="380" fill="#F2ECE1" />
+                        <g stroke="#E1D7C8" stroke-width="26" stroke-linecap="square">
+                            <path d="M0 96h600" />
+                            <path d="M0 214h600" />
+                            <path d="M0 320h600" />
+                            <path d="M128 0v380" />
+                            <path d="M336 0v380" />
+                            <path d="M486 0v380" />
+                        </g>
+                        <g stroke="#CFC2AE" stroke-width="1" fill="none">
+                            <path d="M0 96h600" />
+                            <path d="M0 214h600" />
+                            <path d="M0 320h600" />
+                        </g>
+                        <rect x="150" y="118" width="164" height="74" fill="#FAF7F2" stroke="#CFC2AE" />
+                        <rect x="360" y="118" width="106" height="74" fill="#FAF7F2" stroke="#CFC2AE" />
+                        <rect x="150" y="238" width="120" height="62" fill="#FAF7F2" stroke="#CFC2AE" />
+
+                        <text x="24" y="88" fill="#6B5C4D" font-family="Consolas, monospace" font-size="13">KALPAKÇILAR CD.</text>
+                        <text x="24" y="206" fill="#9C8B76" font-family="Consolas, monospace" font-size="13">KUYUMCULAR</text>
+
+                        <circle cx="336" cy="96" r="26" fill="none" stroke="#A8641A" stroke-width="1.5" opacity="0.5" />
+                        <circle cx="336" cy="96" r="9" fill="#A8641A" />
+                        <text x="358" y="70" fill="#834710" font-family="Consolas, monospace" font-size="14">TesbihDemo</text>
+                    </svg>
+                    <p class="map__note mono">Şematik gösterim — gerçek harita tam sürümde eklenecek.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/contact.js" asp-append-version="true"></script>
+}

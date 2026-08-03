@@ -1,0 +1,87 @@
+@model string
+@{
+    var active = Model ?? "";
+    string On(string key) => active == key ? "is-active" : "";
+}
+
+<header class="header" id="siteHeader">
+    <div class="wrap header__bar">
+        <button class="icon-btn header__menu-btn" type="button" data-menu-open aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileNav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+        </button>
+
+        <nav class="header__nav" aria-label="Ana menü">
+            <a class="@On("products")" href="/koleksiyon">Koleksiyon</a>
+            <a class="@On("guide")" href="/rehber">Hangi tesbih bana uygun?</a>
+            <a class="@On("about")" href="/atolye">Atölye</a>
+            <a class="@On("contact")" href="/iletisim">İletişim</a>
+        </nav>
+
+        <a class="header__brand" href="/">Tesbih<span>Demo</span></a>
+
+        <div class="header__actions">
+            <button class="icon-btn" type="button" data-search-open aria-label="Ara">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <a class="icon-btn icon-btn--counted" href="/favoriler" aria-label="Favoriler">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 20s-7.5-4.7-7.5-9.8A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.9C19.5 15.3 12 20 12 20Z" stroke-linejoin="round" />
+                </svg>
+                <span class="icon-btn__count" data-fav-count data-count="0">0</span>
+            </a>
+
+            <button class="icon-btn icon-btn--counted" type="button" data-cart-open aria-label="Sepeti aç">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 7h16l-1.2 12.1a1.5 1.5 0 0 1-1.5 1.4H6.7a1.5 1.5 0 0 1-1.5-1.4L4 7Z" stroke-linejoin="round" />
+                    <path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke-linecap="round" />
+                </svg>
+                <span class="icon-btn__count" data-cart-count data-count="0">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__head">
+        <a class="header__brand" href="/">Tesbih<span>Demo</span></a>
+        <button class="icon-btn" type="button" data-menu-close aria-label="Menüyü kapat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+            </svg>
+        </button>
+    </div>
+    <nav class="mobile-nav__list" aria-label="Mobil menü">
+
+        <p class="mobile-nav__label mono">Malzeme</p>
+        <ul class="mobile-nav__cats">
+            <li><a href="/koleksiyon?malzeme=Kehribar">Kehribar</a></li>
+            <li><a href="/koleksiyon?malzeme=OltuTasi">Oltu taşı</a></li>
+            <li><a href="/koleksiyon?malzeme=Kuka">Kuka</a></li>
+            <li><a href="/koleksiyon?malzeme=Sedef">Sedef</a></li>
+            <li><a href="/koleksiyon?malzeme=Gumus">Gümüş</a></li>
+            <li><a href="/koleksiyon?malzeme=Zeytin">Zeytin ağacı</a></li>
+        </ul>
+
+        <p class="mobile-nav__label mono">Sayfalar</p>
+        <ul class="mobile-nav__pages">
+            <li><a href="/koleksiyon">Tüm koleksiyon</a></li>
+            <li><a href="/rehber">Hangi tesbih bana uygun?</a></li>
+            <li><a href="/favoriler">Favoriler</a></li>
+            <li><a href="/atolye">Atölye</a></li>
+            <li><a href="/iletisim">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <div class="mobile-nav__foot">
+        <a class="btn btn--ghost btn--block" href="https://wa.me/905551112233" target="_blank" rel="noopener">
+            WhatsApp'tan yazın
+        </a>
+        <p class="mono mobile-nav__hours">Pzt–Cmt 09.30–19.00 · Kapalıçarşı</p>
+    </div>
+</div>

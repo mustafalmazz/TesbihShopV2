@@ -1,0 +1,92 @@
+/* ==========================================================================
+   tokens.css — tasarim degiskenleri
+   Tek tema: acik. Degisken adlari rol adidir, renk adi degil:
+   --kuka ana zemin, --tutun kart zemini, --duman kenarlik, --sedef ana metin.
+   ========================================================================== */
+
+:root {
+  /* --- Renk ------------------------------------------------------------ */
+  --kuka:      #FAF7F2;  /* ana zemin - sicak kirik beyaz */
+  --tutun:     #FFFFFF;  /* yukseltilmis yuzey, kart zemini */
+  --duman:     #E3DACD;  /* kenarlik, ayirici */
+  --kehribar:  #A8641A;  /* tek aksan - buton, aktif durum, fiyat */
+  --bal:       #834710;  /* hover, vurgu */
+  --sedef:     #241A14;  /* ana metin - kavrulmus koyu kahve */
+  --gumus:     #6B5C4D;  /* ikincil metin, etiket */
+  --zeytin:    #4E6B3A;  /* yalnizca basari durumu */
+
+  /* Turetilmis: yalnizca ustteki sekiz renkten uretilir */
+  --kuka-derin:   #F2ECE1;  /* header/footer zemini, kukadan bir kademe koyu */
+  --uzeri:        #FFFFFF;  /* aksan zemin uzerindeki metin */
+  --perde:        rgba(36, 26, 20, 0.42);  /* modal arkasi */
+  --hata:         #B03A22;  /* form dogrulama */
+
+  /* --- Tipografi ------------------------------------------------------- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-28: 1.75rem;
+  --fs-40: 2.5rem;
+  --fs-64: 4rem;
+
+  --lh-body: 1.65;
+  --lh-head: 1.1;
+
+  /* --- Bosluk (4px tabanli) -------------------------------------------- */
+  --s-4:  4px;
+  --s-8:  8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+  --s-96: 96px;
+
+  /* Bolumler arasi dikey bosluk - mobilde 56, masaustunde 96 */
+  --section-gap: 56px;
+
+  /* --- Bicim ------------------------------------------------------------ */
+  --radius: 2px;
+  --border: 1px solid var(--duman);
+  --page-max: 1320px;
+  --page-pad: var(--s-16);
+
+  /* --- Hareket ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms;
+  --t-mid:  280ms;
+  --t-slow: 400ms;
+
+  /* --- Katman ----------------------------------------------------------- */
+  --z-header:  100;
+  --z-drawer:  200;
+  --z-overlay: 300;
+  --z-toast:   400;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-pad: var(--s-32);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-gap: var(--s-96);
+    --page-pad: var(--s-48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-mid:  1ms;
+    --t-slow: 1ms;
+  }
+}

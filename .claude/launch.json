@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tesbihdemo",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--urls", "http://localhost:5079"],
+      "port": 5079,
+      "url": "http://localhost:5079"
+    }
+  ]
+}

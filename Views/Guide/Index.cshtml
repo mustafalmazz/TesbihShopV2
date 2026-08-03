@@ -1,0 +1,189 @@
+@model IReadOnlyList<Product>
+
+<section class="guide" data-guide>
+    <div class="wrap wrap--narrow">
+
+        <div class="guide__head">
+            <span class="eyebrow">Rehber</span>
+            <h1>Dört soru, üç öneri</h1>
+            <p class="lead">
+                Kimin için, hangi el için ve ne bütçeyle aradığınızı söyleyin; vitrinden
+                size en yakın üç parçayı çıkaralım.
+            </p>
+        </div>
+
+        <div class="guide__progress" aria-hidden="true">
+            <span class="guide__bar" data-guide-bar></span>
+        </div>
+        <p class="mono guide__step-no">
+            <span data-guide-index>1</span> / 4
+        </p>
+
+        <!-- ============================================== SORU 1 -->
+        <fieldset class="guide__q" data-question="1">
+            <legend class="guide__title">Tesbihi ne için alıyorsunuz?</legend>
+            <div class="guide__opts">
+                <label class="choice">
+                    <input type="radio" name="purpose" value="daily" />
+                    <span>
+                        <span class="choice__title">Günlük elde taşımak için</span>
+                        <span class="choice__desc">Cepte duracak, sık kullanılacak. 33'lük ve dayanıklı malzeme.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="purpose" value="zikir" />
+                    <span>
+                        <span class="choice__title">Zikir için</span>
+                        <span class="choice__desc">99'luk, hafif dane. Uzun süre çekilecek.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="purpose" value="collect" />
+                    <span>
+                        <span class="choice__title">Koleksiyon</span>
+                        <span class="choice__desc">İşçiliği öne çıkan, tek parça olanlar.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="purpose" value="gift" />
+                    <span>
+                        <span class="choice__title">Hediye</span>
+                        <span class="choice__desc">Kutusuyla iyi duran, orta ölçüde bir parça.</span>
+                    </span>
+                </label>
+            </div>
+            <div class="guide__nav">
+                <a class="btn btn--ghost" href="/koleksiyon">Rehberi atla</a>
+                <button class="btn btn--primary" type="button" data-guide-next disabled>Devam</button>
+            </div>
+        </fieldset>
+
+        <!-- ============================================== SORU 2 -->
+        <fieldset class="guide__q" data-question="2" hidden>
+            <legend class="guide__title">Eliniz hangisine yakın?</legend>
+            <p class="guide__hint">
+                Baş ve işaret parmağınızı birleştirin. Oluşan halka dar geliyorsa küçük,
+                rahatsa orta, bol geliyorsa iri seçin.
+            </p>
+            <div class="guide__opts">
+                <label class="choice">
+                    <input type="radio" name="hand" value="small" />
+                    <span>
+                        <span class="choice__title">Küçük el</span>
+                        <span class="choice__desc">8 mm dane rahat eder.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="hand" value="mid" />
+                    <span>
+                        <span class="choice__title">Orta el</span>
+                        <span class="choice__desc">10 mm — en çok satılan ölçü.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="hand" value="large" />
+                    <span>
+                        <span class="choice__title">İri el</span>
+                        <span class="choice__desc">12 mm dane parmak arasında belirgin durur.</span>
+                    </span>
+                </label>
+            </div>
+            <div class="guide__nav">
+                <button class="btn btn--ghost" type="button" data-guide-prev>Geri</button>
+                <button class="btn btn--primary" type="button" data-guide-next disabled>Devam</button>
+            </div>
+        </fieldset>
+
+        <!-- ============================================== SORU 3 -->
+        <fieldset class="guide__q" data-question="3" hidden>
+            <legend class="guide__title">Malzeme tercihiniz var mı?</legend>
+            <div class="guide__opts">
+                <label class="choice">
+                    <input type="radio" name="material" value="Kehribar" />
+                    <span>
+                        <span class="choice__title">Kehribar</span>
+                        <span class="choice__desc">Işık geçirir, elde ısınır, sürtününce reçine kokar.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="material" value="OltuTasi" />
+                    <span>
+                        <span class="choice__title">Oltu taşı</span>
+                        <span class="choice__desc">Mat siyah, hafif. Gümüş kakmayla iyi gider.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="material" value="wood" />
+                    <span>
+                        <span class="choice__title">Ahşap — kuka ya da zeytin</span>
+                        <span class="choice__desc">Kullandıkça koyulaşır, en ekonomik seçenek.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="material" value="lux" />
+                    <span>
+                        <span class="choice__title">Sedef ya da gümüş</span>
+                        <span class="choice__desc">Ağır ve gösterişli; hediye ve koleksiyon için.</span>
+                    </span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="material" value="any" />
+                    <span>
+                        <span class="choice__title">Fark etmez</span>
+                        <span class="choice__desc">Ustanın seçmesini isterim.</span>
+                    </span>
+                </label>
+            </div>
+            <div class="guide__nav">
+                <button class="btn btn--ghost" type="button" data-guide-prev>Geri</button>
+                <button class="btn btn--primary" type="button" data-guide-next disabled>Devam</button>
+            </div>
+        </fieldset>
+
+        <!-- ============================================== SORU 4 -->
+        <fieldset class="guide__q" data-question="4" hidden>
+            <legend class="guide__title">Bütçeniz ne kadar?</legend>
+            <div class="guide__opts">
+                <label class="choice">
+                    <input type="radio" name="budget" value="0-2500" />
+                    <span><span class="choice__title">2.500 ₺ altı</span></span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="budget" value="2500-8000" />
+                    <span><span class="choice__title">2.500 – 8.000 ₺</span></span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="budget" value="8000-15000" />
+                    <span><span class="choice__title">8.000 – 15.000 ₺</span></span>
+                </label>
+                <label class="choice">
+                    <input type="radio" name="budget" value="15000-999999" />
+                    <span><span class="choice__title">15.000 ₺ üzeri</span></span>
+                </label>
+            </div>
+            <div class="guide__nav">
+                <button class="btn btn--ghost" type="button" data-guide-prev>Geri</button>
+                <button class="btn btn--primary" type="button" data-guide-finish disabled>Önerileri gör</button>
+            </div>
+        </fieldset>
+
+        <!-- ============================================== SONUÇ -->
+        <div class="guide__result" data-guide-result hidden>
+            <h2 class="guide__title">Size bu üçünü çıkardık</h2>
+            <p class="guide__hint" data-guide-reason></p>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <div class="grid-products" data-guide-grid hidden></div>
+
+        <div class="guide__again" data-guide-again hidden>
+            <button class="btn btn--ghost" type="button" data-guide-restart>Baştan başla</button>
+            <a class="btn btn--quiet" href="/koleksiyon">Bütün koleksiyonu gör →</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/guide.js" asp-append-version="true"></script>
+}

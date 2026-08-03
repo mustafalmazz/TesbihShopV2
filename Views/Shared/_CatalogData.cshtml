@@ -1,0 +1,39 @@
+@inject IProductRepository Repo
+@inject IMediaService Media
+@{
+    // Sepet, favoriler, arama ve hizli bak ayni katalogdan besleniyor.
+    var catalog = Repo.All().Select(p => new
+    {
+        id = p.Id,
+        slug = p.Slug,
+        name = p.Name,
+        material = Labels.Of(p.Material),
+        materialKey = p.Material.ToString(),
+        beads = p.BeadCount,
+        diameter = p.BeadDiameterMm,
+        length = p.LengthCm,
+        weight = p.WeightGram,
+        imame = Labels.Of(p.ImameType),
+        tassel = Labels.Of(p.TasselType),
+        price = p.Price,
+        oldPrice = p.OldPrice,
+        priceText = p.PriceText,
+        oldPriceText = p.OldPriceText,
+        specLine = p.SpecLine,
+        // Dosya henuz yoksa null gider; JS ayni olcude bos yuva cizer.
+        image = Media.Resolve(p.PrimaryImage),
+        image2 = Media.Resolve(p.SecondaryImage),
+        imageName = System.IO.Path.GetFileName(p.PrimaryImage),
+        master = p.MasterName,
+        oneOfAKind = p.IsOneOfAKind,
+        isNew = p.IsNew,
+        story = p.Story,
+        stock = p.Stock,
+        sku = p.Sku
+    });
+
+    // Varsayilan kodlayici ASCII disi karakterleri \uXXXX'e cevirir; script
+    // etiketi icinde kirilma riski birakmaz.
+    var json = System.Text.Json.JsonSerializer.Serialize(catalog);
+}
+<script id="catalogData" type="application/json">@Html.Raw(json)</script>

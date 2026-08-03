@@ -1,0 +1,29 @@
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Favoriler</span>
+                <h1>Beğendiğiniz parçalar</h1>
+                <p>Liste bu tarayıcıda saklanıyor; sayfayı kapatsanız da duruyor.</p>
+            </div>
+            <p class="mono muted" data-fav-total>Henüz parça yok</p>
+        </div>
+
+        <div class="grid-products" data-fav-grid hidden></div>
+
+        <div class="empty" data-fav-empty hidden>
+            <h3>Favori listeniz boş.</h3>
+            <p>
+                Ürün kartlarındaki kalp ikonuna dokunduğunuzda parça buraya düşer.
+                Kararsız kaldığınız birkaç parçayı yan yana görmek için pratik.
+            </p>
+            <a class="btn btn--primary" href="/koleksiyon">Koleksiyonu gör</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="wrap">
+        @await Html.PartialAsync("_WhatsAppBand")
+    </div>
+</section>

@@ -1,0 +1,186 @@
+@model ProductListViewModel
+@using System.Globalization
+@{
+    string N(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+    string Nd(decimal v) => v.ToString("0", CultureInfo.InvariantCulture);
+    var diameters = Model.Products.Select(p => p.BeadDiameterMm).Distinct().OrderBy(d => d).ToList();
+}
+
+<div class="wrap">
+    <nav class="crumbs" aria-label="Yol izi">
+        <a href="/">Ana sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Koleksiyon</span>
+    </nav>
+</div>
+
+<section class="list" data-list
+         data-preset-material="@Model.PresetMaterial">
+    <div class="wrap">
+
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Koleksiyon</span>
+                <h1>Vitrindeki bütün parçalar</h1>
+                <p>Filtreler anında çalışır, sayfa yenilenmez. Ölçüler atölyede kumpasla alınmıştır.</p>
+            </div>
+        </div>
+
+        <!-- mobil aksiyon çubuğu -->
+        <div class="list__bar">
+            <button class="btn btn--ghost list__filter-btn" type="button" data-filters-open aria-expanded="false" aria-controls="filterPanel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18" aria-hidden="true">
+                    <path d="M3 6h18M6 12h12M10 18h4" stroke-linecap="round" />
+                </svg>
+                Filtrele
+                <span class="list__filter-count mono" data-active-count hidden>0</span>
+            </button>
+
+            <div class="list__sort">
+                <label class="visually-hidden" for="sortSelect">Sıralama</label>
+                <select class="field__select" id="sortSelect" data-sort>
+                    <option value="recommended">Önerilen</option>
+                    <option value="new">Yeni</option>
+                    <option value="price-asc">Fiyat artan</option>
+                    <option value="price-desc">Fiyat azalan</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="list__grid">
+
+            <!-- ===================================================== FİLTRELER -->
+            <aside class="filters" id="filterPanel" aria-label="Filtreler">
+                <div class="filters__head">
+                    <h2 class="drawer__title">Filtrele</h2>
+                    <button class="icon-btn" type="button" data-filters-close aria-label="Filtreleri kapat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="filters__body">
+                    <fieldset class="filters__group">
+                        <legend>Malzeme</legend>
+                        @foreach (var m in Model.Materials)
+                        {
+                            <label class="check">
+                                <input type="checkbox" data-filter="material" value="@m" />
+                                <span>@Labels.Of(m)</span>
+                                <span class="mono check__n">@Model.Products.Count(p => p.Material == m)</span>
+                            </label>
+                        }
+                    </fieldset>
+
+                    <fieldset class="filters__group">
+                        <legend>Dane sayısı</legend>
+                        @* 33 "otuz üç" ile biter -> 'lük, 99 "doksan dokuz" -> 'luk *@
+                        @foreach (var b in new[] { 33, 99 })
+                        {
+                            <label class="check">
+                                <input type="checkbox" data-filter="beads" value="@b" />
+                                <span>@(b == 33 ? "33'lük" : "99'luk")</span>
+                                <span class="mono check__n">@Model.Products.Count(p => p.BeadCount == b)</span>
+                            </label>
+                        }
+                    </fieldset>
+
+                    <fieldset class="filters__group">
+                        <legend>Dane çapı</legend>
+                        <div class="range">
+                            <div class="range__values mono">
+                                <span data-dia-out-min>@N(Model.MinDiameter)</span> –
+                                <span data-dia-out-max>@N(Model.MaxDiameter)</span> mm
+                            </div>
+                            <div class="range__pair">
+                                <label class="visually-hidden" for="diaMin">En küçük dane çapı</label>
+                                <input type="range" id="diaMin" data-dia-min
+                                       min="@N(Model.MinDiameter)" max="@N(Model.MaxDiameter)" step="1"
+                                       value="@N(Model.MinDiameter)" />
+                                <label class="visually-hidden" for="diaMax">En büyük dane çapı</label>
+                                <input type="range" id="diaMax" data-dia-max
+                                       min="@N(Model.MinDiameter)" max="@N(Model.MaxDiameter)" step="1"
+                                       value="@N(Model.MaxDiameter)" />
+                            </div>
+                            <p class="range__scale mono">
+                                @string.Join(" · ", diameters.Select(d => N(d) + " mm"))
+                            </p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="filters__group">
+                        <legend>Fiyat</legend>
+                        <div class="range">
+                            <div class="range__values mono">
+                                <span data-price-out-min>@Money.Fmt(Model.MinPrice)</span> –
+                                <span data-price-out-max>@Money.Fmt(Model.MaxPrice)</span>
+                            </div>
+                            <div class="range__pair">
+                                <label class="visually-hidden" for="priceMin">En düşük fiyat</label>
+                                <input type="range" id="priceMin" data-price-min
+                                       min="@Nd(Model.MinPrice)" max="@Nd(Model.MaxPrice)" step="50"
+                                       value="@Nd(Model.MinPrice)" />
+                                <label class="visually-hidden" for="priceMax">En yüksek fiyat</label>
+                                <input type="range" id="priceMax" data-price-max
+                                       min="@Nd(Model.MinPrice)" max="@Nd(Model.MaxPrice)" step="50"
+                                       value="@Nd(Model.MaxPrice)" />
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="filters__group">
+                        <legend>İmame tipi</legend>
+                        @foreach (var i in Model.Imames)
+                        {
+                            <label class="check">
+                                <input type="checkbox" data-filter="imame" value="@i" />
+                                <span>@Labels.Of(i)</span>
+                                <span class="mono check__n">@Model.Products.Count(p => p.ImameType == i)</span>
+                            </label>
+                        }
+                    </fieldset>
+                </div>
+
+                <div class="filters__foot">
+                    <button class="btn btn--ghost btn--block" type="button" data-filters-clear>Filtreleri temizle</button>
+                    <button class="btn btn--primary btn--block filters__apply" type="button" data-filters-close>
+                        <span data-result-count>@Model.Products.Count</span> parçayı göster
+                    </button>
+                </div>
+            </aside>
+
+            <!-- ======================================================= SONUÇLAR -->
+            <div class="list__results">
+                <div class="chips" data-chips hidden></div>
+
+                <p class="list__count mono" data-count-line>
+                    @Model.Products.Count parça
+                </p>
+
+                <div class="grid-products" data-grid>
+                    @foreach (var p in Model.Products)
+                    {
+                        @await Html.PartialAsync("_ProductCard", p)
+                    }
+                </div>
+
+                <div class="empty" data-empty hidden>
+                    <h3>Bu filtrelerle eşleşen parça yok.</h3>
+                    <p>Dane sayısı filtresini kaldırmayı deneyin — 99'luklar yalnızca 8 mm dane ile yapılıyor.</p>
+                    <button class="btn btn--primary" type="button" data-filters-clear>Filtreleri temizle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="wrap">
+        @await Html.PartialAsync("_WhatsAppBand")
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/filters.js" asp-append-version="true"></script>
+}

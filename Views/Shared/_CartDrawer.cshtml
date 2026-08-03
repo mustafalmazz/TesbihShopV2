@@ -1,0 +1,47 @@
+<div class="scrim" data-scrim hidden></div>
+
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer__head">
+        <h2 class="drawer__title" id="cartTitle">Sepet</h2>
+        <button class="icon-btn" type="button" data-cart-close aria-label="Sepeti kapat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="drawer__body" data-cart-body>
+        <!-- cart.js dolduruyor -->
+    </div>
+
+    <div class="drawer__foot" data-cart-foot hidden>
+        <div class="ship-bar" data-ship-bar>
+            <p class="ship-bar__text" data-ship-text></p>
+            <div class="ship-bar__track"><div class="ship-bar__fill" data-ship-fill></div></div>
+        </div>
+
+        <div class="field" style="margin-bottom: var(--s-16);">
+            <label class="field__label" for="giftNote">Hediye notu <span class="muted">(isteğe bağlı)</span></label>
+            <textarea class="field__textarea" id="giftNote" data-gift-note rows="2"
+                      maxlength="180" placeholder="Kutuya elle yazacağımız not"></textarea>
+            <p class="field__counter"><span data-gift-count>0</span>/180</p>
+        </div>
+
+        <div class="totals">
+            <div class="totals__row">
+                <span>Ara toplam</span>
+                <span data-cart-subtotal>0 ₺</span>
+            </div>
+            <div class="totals__row">
+                <span>Kargo</span>
+                <span data-cart-shipping>—</span>
+            </div>
+            <div class="totals__row totals__row--grand">
+                <span>Toplam</span>
+                <b data-cart-total>0 ₺</b>
+            </div>
+        </div>
+
+        <a class="btn btn--primary btn--block" href="/odeme">Ödemeye geç</a>
+    </div>
+</aside>

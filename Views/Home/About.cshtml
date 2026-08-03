@@ -1,0 +1,131 @@
+<section class="workshop" aria-labelledby="aboutTitle">
+    @await Html.PartialAsync("_Media", new MediaSlot
+    {
+        Path = "/img/workshop/tezgah",
+        Alt = "Kalpakçılar Caddesi'ndeki atölye tezgâhı",
+        Width = 1600,
+        Height = 700,
+        Ratio = "16 / 7",
+        Loading = "eager",
+        FetchPriority = "high",
+        CssClass = "workshop__img"
+    })
+    <div class="wrap workshop__body">
+        <span class="eyebrow">Atölye</span>
+        <h1 id="aboutTitle">Kalpakçılar Caddesi, 1968</h1>
+        <p>
+            Dedem Hüsnü Usta dükkânı 1968'de açtı; babam 1991'de tezgâha geçti, ben 2014'te.
+            Aynı torna, aynı iki metrekare. Değişen tek şey kayış ve zımpara markası.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap wrap--narrow stack">
+        <h2>Ne yapıyoruz, ne yapmıyoruz</h2>
+        <p class="lead">
+            Hazır dane almıyoruz. Ham bloğu kendimiz seçiyoruz, daneyi kendimiz çeviriyoruz,
+            imameyi ve püskülü kendimiz takıyoruz. Yaptığımız iş bu kadar; başka bir şey satmıyoruz.
+        </p>
+        <p class="muted">
+            Haftada ortalama dokuz tesbih çıkıyor. Bir 33'lük, danesi hazırsa bir günde;
+            bir 99'luk iki günde diziliyor. Kehribarda dane çevirmek en uzun süren iş,
+            çünkü ısı yükselince malzeme yumuşuyor ve tornayı yavaşlatmak gerekiyor.
+        </p>
+    </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="stagesTitle">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Üretim</span>
+                <h2 id="stagesTitle">Dört aşama</h2>
+                <p>Bir tesbih vitrine çıkana kadar sırayla bunlardan geçiyor.</p>
+            </div>
+        </div>
+
+        <ol class="stages">
+            <li class="stage">
+                @await Html.PartialAsync("_Media", new MediaSlot { Path = "/img/workshop/asama-1-secim", Alt = "Tezgâhta ayrılmış ham bloklar ve kumpas", Width = 800, Height = 600, Ratio = "4 / 3" })
+                <div class="stage__body">
+                    <span class="mono stage__no">01</span>
+                    <h3>Ham blok seçimi</h3>
+                    <p>
+                        Kehribar Baltık'tan, oltu taşı Erzurum'dan, kuka Endonezya'dan geliyor.
+                        Bloğu ışığa tutup çatlak arıyoruz; on blokun altısı geri gidiyor.
+                    </p>
+                </div>
+            </li>
+
+            <li class="stage">
+                @await Html.PartialAsync("_Media", new MediaSlot { Path = "/img/workshop/asama-2-torna", Alt = "Tornada çevrilen dane ve kalem", Width = 800, Height = 600, Ratio = "4 / 3" })
+                <div class="stage__body">
+                    <span class="mono stage__no">02</span>
+                    <h3>Dane çevirme</h3>
+                    <p>
+                        Blok önce kare çubuğa kesiliyor, sonra tornada küreye getiriliyor.
+                        Bir 33'lük için 33 danenin çapı kumpasla tek tek kontrol ediliyor;
+                        0,2 milimetreden fazla sapan dane diziye girmiyor.
+                    </p>
+                </div>
+            </li>
+
+            <li class="stage">
+                @await Html.PartialAsync("_Media", new MediaSlot { Path = "/img/workshop/asama-3-cila", Alt = "Mat daneden parlak daneye geçiş ve keçeli cila çarkı", Width = 800, Height = 600, Ratio = "4 / 3" })
+                <div class="stage__body">
+                    <span class="mono stage__no">03</span>
+                    <h3>Zımpara ve cila</h3>
+                    <p>
+                        Dört kademe zımpara, sonra keçeli çarkta balmumu. Kimyasal vernik kullanmıyoruz;
+                        vernik ilk yıl parlak durur, sonra çatlar ve sararır.
+                    </p>
+                </div>
+            </li>
+
+            <li class="stage">
+                @await Html.PartialAsync("_Media", new MediaSlot { Path = "/img/workshop/asama-4-dizim", Alt = "Danelerin ipe dizilmesi ve imamenin takılması", Width = 800, Height = 600, Ratio = "4 / 3" })
+                <div class="stage__body">
+                    <span class="mono stage__no">04</span>
+                    <h3>Dizim, imame, püskül</h3>
+                    <p>
+                        Çelik özlü ipek iple diziliyor. Gerginlik önemli: gevşek dizim daneyi vurdurur,
+                        sıkı dizim çekilirken zorlar. İmame ve püskül en son takılıyor.
+                    </p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="section section--tight">
+    <div class="wrap wrap--narrow stack">
+        <h2>Ustalar</h2>
+        <dl class="masters">
+            <div>
+                <dt>Necmi Usta</dt>
+                <dd>Kehribar ve oltu taşı. Yılda bir imzalı seri yapıyor.</dd>
+            </div>
+            <div>
+                <dt>Vedat Usta</dt>
+                <dd>Sedef kesimi. Kırılgan malzemede atölyenin en sabırlı eli.</dd>
+            </div>
+            <div>
+                <dt>Selim Usta</dt>
+                <dd>Gümüş, telkâri ve kakma işleri.</dd>
+            </div>
+            <div>
+                <dt>Bekir Usta</dt>
+                <dd>Kuka ve zeytin ağacı. Günlük kullanım parçalarının çoğu ondan çıkıyor.</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+@await Html.PartialAsync("_TrustBand")
+
+<section class="section section--tight">
+    <div class="wrap">
+        @await Html.PartialAsync("_WhatsAppBand")
+    </div>
+</section>

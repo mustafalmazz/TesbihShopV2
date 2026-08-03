@@ -1,0 +1,68 @@
+@{
+    var title = ViewData["Title"] as string;
+    var pageTitle = string.IsNullOrEmpty(title) ? "TesbihDemo — Kapalıçarşı'da tesbih atölyesi" : $"{title} · TesbihDemo";
+    var description = ViewData["Description"] as string
+        ?? "Kapalıçarşı'da 1968'den beri tesbih işleyen aile atölyesi. Kehribar, oltu taşı, kuka ve sedef tesbihler; her parça elde tornalanır.";
+    var ogImage = ViewData["OgImage"] as string ?? "/img/og-default.svg";
+    var active = ViewData["Active"] as string ?? "";
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF7F2" />
+
+    <title>@pageTitle</title>
+    <meta name="description" content="@description" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TesbihDemo" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="@pageTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:image" content="@ogImage" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <div style="overflow-x: hidden; width: 100%; position: relative;">
+        <a class="skip-link" href="#main">İçeriğe geç</a>
+
+        @await Html.PartialAsync("_Header", active)
+
+        <main id="main">
+            @RenderBody()
+        </main>
+
+        @await Html.PartialAsync("_Footer")
+    </div>
+
+    @await Html.PartialAsync("_CartDrawer")
+    @await Html.PartialAsync("_SearchOverlay")
+    @await Html.PartialAsync("_QuickView")
+
+    <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+    @await Html.PartialAsync("_CatalogData")
+
+    <script defer src="~/js/ui.js" asp-append-version="true"></script>
+    <script defer src="~/js/cart.js" asp-append-version="true"></script>
+    <script defer src="~/js/favorites.js" asp-append-version="true"></script>
+    <script defer src="~/js/search.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

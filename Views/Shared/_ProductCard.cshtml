@@ -1,0 +1,70 @@
+@model Product
+
+<article class="card"
+         data-product="@Model.Id"
+         data-material="@Model.Material"
+         data-beads="@Model.BeadCount"
+         data-diameter="@Model.BeadDiameterMm.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+         data-price="@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+         data-imame="@Model.ImameType"
+         data-new="@(Model.IsNew ? "1" : "0")"
+         data-order="@Model.Id">
+
+    <div class="card__media" data-skeleton>
+        <a href="/urun/@Model.Slug" tabindex="-1" aria-hidden="true">
+            @* Ad, detay sayfasındaki ilk galeri karesiyle eşleşiyor:
+               tıklanınca görsel yeni sayfadaki yerine uçuyor. *@
+            @await Html.PartialAsync("_Media", new MediaSlot
+            {
+                Path = Model.PrimaryImage,
+                Alt = Model.Name,
+                CssClass = "card__img--main",
+                ViewTransitionName = $"urun-{Model.Id}"
+            })
+            @await Html.PartialAsync("_Media", new MediaSlot
+            {
+                Path = Model.SecondaryImage,
+                Alt = "",
+                CssClass = "card__img--alt"
+            })
+        </a>
+
+        <div class="card__badges">
+            @if (Model.IsOneOfAKind)
+            {
+                <span class="badge badge--one">Tek parça</span>
+            }
+            @if (Model.IsNew)
+            {
+                <span class="badge badge--new">Yeni</span>
+            }
+            @if (!Model.InStock)
+            {
+                <span class="badge badge--out">Tükendi</span>
+            }
+        </div>
+
+        <button class="card__fav" type="button"
+                data-fav-toggle="@Model.Id"
+                aria-pressed="false"
+                aria-label="@Model.Name — favorilere ekle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 20s-7.5-4.7-7.5-9.8A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.9C19.5 15.3 12 20 12 20Z" stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <button class="card__quick" type="button" data-quick="@Model.Id">Hızlı bak</button>
+    </div>
+
+    <div class="card__body">
+        <h3 class="card__name"><a href="/urun/@Model.Slug">@Model.Name</a></h3>
+        <p class="mono card__meta">@Labels.Of(Model.Material) · @Model.SpecLine</p>
+        <p class="card__price">
+            @Model.PriceText
+            @if (Model.OldPriceText is not null)
+            {
+                <del>@Model.OldPriceText</del>
+            }
+        </p>
+    </div>
+</article>

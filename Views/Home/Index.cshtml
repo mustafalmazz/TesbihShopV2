@@ -1,0 +1,313 @@
+@model HomeViewModel
+@using System.Globalization
+@{
+    string N(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+
+    // Gorsel yollari uzantisiz; dosya wwwroot/img/hero'ya birakildiginda
+    // MediaService uzantiyi kendisi bulur.
+    var slides = new[]
+    {
+        new
+        {
+            Image = "/img/hero/hero-01",
+            Alt = "Tezgâh üstünde sıkma kehribar tesbih, damlaların içindeki akış çizgileri görünüyor",
+            Eyebrow = "Kehribar",
+            Title = "Balmumu kıvamında damla kehribar",
+            Text = "Işığa tutulduğunda içindeki akış çizgileri görünür. Elde tornalanmış, mumla parlatılmış dört parça vitrinde.",
+            Href = "/koleksiyon?malzeme=Kehribar"
+        },
+        new
+        {
+            Image = "/img/hero/hero-02",
+            Alt = "Kalem işi ve gümüş kakmalı oltu taşı tesbihler yan yana",
+            Eyebrow = "Oltu taşı",
+            Title = "Erzurum'dan gelen ham taş, tezgâhta kesilir",
+            Text = "Yumuşak taş elde işlenir, mumla parlatılır. Kalem işi yivli ve gümüş kakmalı modeller.",
+            Href = "/koleksiyon?malzeme=OltuTasi"
+        },
+        new
+        {
+            Image = "/img/hero/hero-03",
+            Alt = "İstiridye kabuğundan kesilmiş sedef daneler, yüzeyinde mavi yeşil su dönüyor",
+            Eyebrow = "Sedef",
+            Title = "Açıya göre rengi dönen kesme dane",
+            Text = "Yüzeydeki mavi-yeşil su boya değil, sedefin doğal katman yapısı. Üç parça, üçü de tek.",
+            Href = "/koleksiyon?malzeme=Sedef"
+        }
+    };
+}
+
+@section Head {
+    <link rel="preload" as="image" href="@slides[0].Image" />
+}
+
+<!-- ========================================================== SLIDER -->
+<section class="slider" data-slider aria-roledescription="karusel" aria-label="Öne çıkan koleksiyonlar">
+    <div class="slider__track" data-slider-track>
+        @for (var i = 0; i < slides.Length; i++)
+        {
+            var sl = slides[i];
+            <div class="slide" data-slide role="group" aria-roledescription="slayt"
+                 aria-label="@(i + 1) / @slides.Length — @sl.Eyebrow">
+                <div class="slide__media" data-skeleton>
+                    @await Html.PartialAsync("_Media", new MediaSlot
+                    {
+                        Path = sl.Image,
+                        Alt = sl.Alt,
+                        Width = 1600,
+                        Height = 900,
+                        Ratio = "16 / 9",
+                        Loading = i == 0 ? "eager" : "lazy",
+                        FetchPriority = i == 0 ? "high" : null
+                    })
+                </div>
+
+                <div class="slide__panel">
+                    <p class="eyebrow">@sl.Eyebrow</p>
+                    @if (i == 0)
+                    {
+                        <h1 class="slide__title">@sl.Title</h1>
+                    }
+                    else
+                    {
+                        <h2 class="slide__title">@sl.Title</h2>
+                    }
+                    <p class="slide__text">@sl.Text</p>
+                    <a class="btn btn--primary btn--wide" href="@sl.Href">İncele</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button class="slider__arrow slider__arrow--prev" type="button" data-slider-prev aria-label="Önceki slayt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+    <button class="slider__arrow slider__arrow--next" type="button" data-slider-next aria-label="Sonraki slayt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <div class="slider__dots" data-slider-dots role="tablist" aria-label="Slayt seç">
+        @for (var i = 0; i < slides.Length; i++)
+        {
+            <button class="slider__dot" type="button" role="tab"
+                    data-slider-dot="@i"
+                    aria-selected="@(i == 0 ? "true" : "false")"
+                    aria-label="@(i + 1). slayt: @slides[i].Eyebrow"></button>
+        }
+    </div>
+
+    <p class="visually-hidden" aria-live="polite" data-slider-live></p>
+</section>
+
+<!-- ==================================================== GİRİŞ ŞERİDİ -->
+<section class="intro" aria-labelledby="introTitle">
+    <div class="wrap intro__grid">
+        <div>
+            <p class="eyebrow">Kapalıçarşı · 1968'den beri</p>
+            <h2 id="introTitle" class="intro__title">Elde tornalanmış tesbih, tek tek dizilir.</h2>
+            <p class="lead">
+                Kehribar, oltu taşı, kuka ve sedef. Ham bloğu biz seçiyoruz, daneyi biz çeviriyoruz,
+                ipe biz diziyoruz. Her parçanın ölçüsü ve ustası sayfasında yazılı.
+            </p>
+            <div class="intro__actions">
+                <a class="btn btn--primary btn--wide" href="/koleksiyon">Koleksiyonu gör</a>
+                <a class="btn btn--ghost btn--wide" href="/rehber">Hangi tesbih bana uygun?</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================================================== KOLEKSİYONLAR -->
+<section class="section" aria-labelledby="matTitle">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Malzeme</span>
+                <h2 id="matTitle">Dört ana malzeme</h2>
+                <p>Her malzemenin eli, ağırlığı ve zamanla aldığı hâli farklı. Aşağıdakiler atölyede en çok çalıştıklarımız.</p>
+            </div>
+            <a class="btn btn--quiet" href="/koleksiyon">Tümünü gör →</a>
+        </div>
+
+        <div class="mat-grid">
+            @foreach (var m in Model.Materials)
+            {
+                <a class="mat" href="/koleksiyon?malzeme=@m.Material" data-skeleton>
+                    <span class="mat__glow" aria-hidden="true"></span>
+                    @await Html.PartialAsync("_Media", new MediaSlot
+                    {
+                        Path = $"/img/collections/{m.Material.ToString().ToLowerInvariant()}",
+                        Alt = $"{Labels.Of(m.Material)} tesbih örneği",
+                        CssClass = "mat__img"
+                    })
+                    <span class="mat__body">
+                        <span class="mat__name">@Labels.Of(m.Material)</span>
+                        <span class="mat__desc">@Labels.DescriptionOf(m.Material)</span>
+                    </span>
+                    <span class="mono mat__count">@m.Count parça</span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================== TEK PARÇA -->
+<section class="section section--tight" aria-labelledby="oneTitle">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Vitrin</span>
+                <h2 id="oneTitle">Bu parçalardan tek adet var</h2>
+                <p>Ham blok bittiğinde aynısı bir daha çıkmıyor. Bu altı parça satıldığında listeden kalkacak.</p>
+            </div>
+        </div>
+
+        <div class="rail" role="list" aria-label="Tek parça tesbihler">
+            @foreach (var p in Model.OneOfAKind)
+            {
+                <div role="listitem">
+                    @await Html.PartialAsync("_ProductCard", p)
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================= ATÖLYE -->
+<section class="workshop" aria-labelledby="wsTitle">
+    @await Html.PartialAsync("_Media", new MediaSlot
+    {
+        Path = "/img/workshop/tezgah",
+        Alt = "Kalpakçılar Caddesi'ndeki atölye tezgâhı",
+        Width = 1600,
+        Height = 700,
+        Ratio = "16 / 7",
+        CssClass = "workshop__img"
+    })
+    <div class="wrap workshop__body">
+        <span class="eyebrow">Atölye</span>
+        <h2 id="wsTitle">Aynı tezgâh, üç kuşak</h2>
+        <p>
+            Dedem 1968'de Kalpakçılar Caddesi'nde bu tezgâhı kurdu; makine o günden beri aynı,
+            yalnızca kayışı değişti. Ham bloğu haftada bir gün seçiyoruz, kalan altı gün dane çeviriyoruz.
+            Bir 99'luğun dizimi, danesi hazırsa, iki gün sürüyor.
+        </p>
+        <a class="btn btn--ghost" href="/atolye">Atölyeyi gör</a>
+    </div>
+</section>
+
+<!-- ======================================== DANE BOYUTU KARŞILAŞTIRICI -->
+<section class="section" aria-labelledby="sizeTitle">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Ölçü</span>
+                <h2 id="sizeTitle">Dane boyutu nasıl duruyor?</h2>
+                <p>Milimetre yazınca canlanmıyor. Aşağıda daneler 1 TL'lik madeni parayla aynı ölçekte.</p>
+            </div>
+        </div>
+
+        @{
+            var sizes = new[] { 8.0, 10.0, 12.0 };
+            var notes = new[]
+            {
+                "İnce el ve uzun kullanım için. 99'luklarda neredeyse hep bu çap tercih edilir; bilek yorulmaz.",
+                "En çok satılan ölçü. Orta el için dengeli, 33'lükte dizinin boyu 38 cm civarında kalır.",
+                "İri el ve ağır dizi sevenler için. Dane parmak arasında belirgin durur, çekerken sesi daha tok çıkar."
+            };
+            const double pxPerMm = 7.0;
+            const double coinR = 26.15 * pxPerMm / 2.0;   // 1 TL çapı 26,15 mm
+            const double baseY = 190.0;                   // ortak zemin çizgisi
+            const double beadsRight = 300.0;              // dane grubu sağa hizalı
+            const double coinCx = 420.0;
+        }
+
+        <div class="sizer" data-tabs>
+            <div class="sizer__tabs" role="tablist" aria-label="Dane çapı">
+                @for (var s = 0; s < sizes.Length; s++)
+                {
+                    var key = sizes[s].ToString("0", CultureInfo.InvariantCulture);
+                    <button class="sizer__tab" role="tab" id="sz@(key)" aria-controls="szp@(key)"
+                            aria-selected="@(s == 0 ? "true" : "false")">@(key) mm</button>
+                }
+            </div>
+
+            @for (var s = 0; s < sizes.Length; s++)
+            {
+                var mm = sizes[s];
+                var key = mm.ToString("0", CultureInfo.InvariantCulture);
+                var r = mm * pxPerMm / 2.0;
+                var gap = 8.0;
+                var groupW = 3 * (mm * pxPerMm) + 2 * gap;
+                var groupLeft = beadsRight - groupW;
+
+                <div class="sizer__panel" role="tabpanel" id="szp@(key)" aria-labelledby="sz@(key)" hidden="@(s != 0)">
+                    <svg class="sizer__svg" viewBox="0 0 560 250" role="img"
+                         aria-label="@(key) milimetrelik üç dane ve 1 TL'lik madeni para aynı ölçekte">
+                        <defs>
+                            <radialGradient id="szb@(key)" cx="34%" cy="28%" r="76%">
+                                <stop offset="0%" stop-color="#F7D89B" />
+                                <stop offset="40%" stop-color="#C9822A" />
+                                <stop offset="92%" stop-color="#5C2E09" />
+                            </radialGradient>
+                            <radialGradient id="szc@(key)" cx="36%" cy="30%" r="74%">
+                                <stop offset="0%" stop-color="#F2F0EA" />
+                                <stop offset="55%" stop-color="#A8A49B" />
+                                <stop offset="100%" stop-color="#4C4941" />
+                            </radialGradient>
+                            <clipPath id="cp-@(key)">
+                                <circle cx="@N(coinCx)" cy="@N(baseY - coinR)" r="@N(coinR)" />
+                            </clipPath>
+                        </defs>
+
+                        <line x1="20" y1="@N(baseY)" x2="540" y2="@N(baseY)" stroke="#D8CDBA" stroke-width="1" />
+
+                        @for (var b = 0; b < 3; b++)
+                        {
+                            <circle cx="@N(groupLeft + r + b * (mm * pxPerMm + gap))" cy="@N(baseY - r)" r="@N(r)" fill="url(#szb@(key))" />
+                        }
+                        <text x="@N(groupLeft + groupW / 2)" y="@N(baseY + 26)" class="sizer__cap" text-anchor="middle">@(key) mm dane</text>
+
+                        <image href="/img/1tl.jpg" 
+                               x="@N(coinCx - (coinR * 1.45))" y="@N(baseY - coinR - (coinR * 1.45))" 
+                               width="@N(coinR * 2.9)" height="@N(coinR * 2.9)" 
+                               clip-path="url(#cp-@(key))" preserveAspectRatio="xMidYMid slice" />
+                        <circle cx="@N(coinCx)" cy="@N(baseY - coinR)" r="@N(coinR)" fill="none" stroke="#D8CDBA" stroke-width="1.5" />
+                        <text x="@N(coinCx)" y="@N(baseY + 26)" class="sizer__cap" text-anchor="middle">1 TL · 26,15 mm</text>
+                    </svg>
+
+                    <p class="sizer__note">@notes[s]</p>
+                </div>
+            }
+
+            <p class="sizer__guide">
+                <b>Elinize göre doğru boyut:</b> Baş ve işaret parmağınızı birleştirdiğinizde oluşan halka
+                dar geliyorsa 8 mm, rahatsa 10 mm, bol geliyorsa 12 mm çekin. Kararsızsanız 10 mm alın —
+                iadelerin en azı bu ölçüde.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================================================== GÜVEN BANDI -->
+@await Html.PartialAsync("_TrustBand")
+
+
+<!-- ================================================ MÜŞTERİ YORUMLARI -->
+@await Html.PartialAsync("_Reviews", Model)
+
+<!-- ================================================= WHATSAPP BANDI -->
+<section class="section section--tight">
+    <div class="wrap">
+        @await Html.PartialAsync("_WhatsAppBand")
+    </div>
+</section>
+
+@section Scripts {
+    <script defer src="~/js/slider.js" asp-append-version="true"></script>
+}

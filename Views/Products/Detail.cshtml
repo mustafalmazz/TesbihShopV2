@@ -1,0 +1,319 @@
+@model ProductDetailViewModel
+@{
+    var p = Model.Product;
+    var images = p.Images.Length > 0 ? p.Images : new[] { p.PrimaryImage };
+
+    // Olculer iki sutuna yayiliyor; uzun metin yerine kisa cift
+    var specs = new (string Label, string Value)[]
+    {
+        ("Dane", $"{p.BeadCount} adet"),
+        ("Çap", $"{p.BeadDiameterMm.ToString("0.#")} mm"),
+        ("Boy", $"{p.LengthCm.ToString("0.#")} cm"),
+        ("Ağırlık", $"{p.WeightGram.ToString("0.#")} g"),
+        ("İmame", Labels.Of(p.ImameType)),
+        ("Püskül", Labels.ShortOf(p.TasselType))
+    };
+}
+
+<div class="wrap">
+    <nav class="crumbs" aria-label="Yol izi">
+        <a href="/">Ana sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/koleksiyon">Koleksiyon</a>
+        <span aria-hidden="true">/</span>
+        <a href="/koleksiyon?malzeme=@p.Material">@Labels.Of(p.Material)</a>
+    </nav>
+</div>
+
+<article class="detail">
+    <div class="wrap detail__grid">
+
+        <!-- ======================================================= GALERİ -->
+        <div class="gallery" data-gallery>
+            <div class="gallery__main" data-gallery-track
+                 role="group" aria-label="@p.Name görselleri">
+                @for (var i = 0; i < images.Length; i++)
+                {
+                    <figure class="gallery__slide" data-gallery-slide data-skeleton>
+                        <button class="gallery__open" type="button" data-lightbox-open="@i"
+                                aria-label="@(i + 1). görseli büyüt">
+                            @await Html.PartialAsync("_Media", new MediaSlot
+                            {
+                                Path = images[i],
+                                Alt = $"{p.Name} — görsel {i + 1}",
+                                Width = 1400,
+                                Height = 1400,
+                                Loading = i == 0 ? "eager" : "lazy",
+                                FetchPriority = i == 0 ? "high" : null,
+                                ViewTransitionName = i == 0 ? $"urun-{p.Id}" : null
+                            })
+                        </button>
+                    </figure>
+                }
+            </div>
+
+            <div class="gallery__dots" data-gallery-dots role="tablist" aria-label="Görsel seç">
+                @for (var i = 0; i < images.Length; i++)
+                {
+                    <button class="gallery__dot" type="button" role="tab"
+                            data-gallery-dot="@i"
+                            aria-selected="@(i == 0 ? "true" : "false")"
+                            aria-label="@(i + 1). görsel"></button>
+                }
+            </div>
+
+            <div class="gallery__thumbs">
+                @for (var i = 0; i < images.Length; i++)
+                {
+                    <button class="gallery__thumb" type="button" data-gallery-thumb="@i"
+                            aria-label="@(i + 1). görseli göster">
+                        @await Html.PartialAsync("_Media", new MediaSlot
+                        {
+                            Path = images[i],
+                            Alt = "",
+                            Width = 160,
+                            Height = 160
+                        })
+                    </button>
+                }
+            </div>
+        </div>
+
+        <!-- ======================================================== BİLGİ -->
+        <div class="detail__info">
+
+            <!-- Etiket, ad, fiyat -->
+            <p class="detail__eyebrow">
+                <span class="eyebrow">@Labels.Of(p.Material)</span>
+                @if (p.IsOneOfAKind)
+                {
+                    <span class="badge badge--one">Tek parça</span>
+                }
+                @if (p.IsNew)
+                {
+                    <span class="badge badge--new">Yeni</span>
+                }
+            </p>
+
+            <h1 class="detail__name">@p.Name</h1>
+
+            <!-- Fiyat ve stok yan yana -->
+            <div class="detail__head">
+                <p class="detail__price">
+                    @p.PriceText
+                    @if (p.OldPriceText is not null)
+                    {
+                        <del>@p.OldPriceText</del>
+                    }
+                </p>
+
+                <p class="detail__stock @(p.InStock ? "" : "is-out")">
+                    @if (!p.InStock)
+                    {
+                        <text>Tükendi</text>
+                    }
+                    else if (p.IsOneOfAKind)
+                    {
+                        <text>Bu parçadan tek adet var</text>
+                    }
+                    else if (p.Stock <= 3)
+                    {
+                        <text>Son @p.Stock adet</text>
+                    }
+                    else
+                    {
+                        <text>Stokta</text>
+                    }
+                </p>
+            </div>
+
+            <p class="detail__story">@p.Story</p>
+
+            <!-- Ölçüler yan yana -->
+            <dl class="specs">
+                @foreach (var s in specs)
+                {
+                    <div class="specs__item">
+                        <dt>@s.Label</dt>
+                        <dd>@s.Value</dd>
+                    </div>
+                }
+            </dl>
+
+            <p class="specs__foot mono">
+                <span>Usta: @p.MasterName</span>
+                <span>@p.Sku</span>
+            </p>
+
+            <!-- Satın alma -->
+            <div class="buy">
+                <div class="buy__row">
+                    <div class="qty">
+                        <button class="qty__btn" type="button" data-detail-dec aria-label="Adedi azalt">−</button>
+                        <input class="qty__value" type="text" inputmode="numeric" value="1"
+                               data-qty-input aria-label="Adet" readonly />
+                        <button class="qty__btn" type="button" data-detail-inc aria-label="Adedi artır">+</button>
+                    </div>
+
+                    @if (p.InStock)
+                    {
+                        <button class="btn btn--primary buy__now" type="button" data-buy-now="@p.Id">
+                            Hemen al
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn--primary buy__now" type="button" disabled>Tükendi</button>
+                    }
+                </div>
+
+                <div class="buy__row">
+                    @if (p.InStock)
+                    {
+                        <button class="btn btn--ghost detail__add" type="button" data-add-to-cart="@p.Id">
+                            Sepete ekle
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn--ghost detail__add" type="button" disabled>Sepete ekle</button>
+                    }
+
+                    <button class="icon-btn buy__fav" type="button" data-fav-toggle="@p.Id"
+                            aria-pressed="false" aria-label="@p.Name — favorilere ekle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 20s-7.5-4.7-7.5-9.8A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.9C19.5 15.3 12 20 12 20Z" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Gravür: isteyen açar -->
+                <details class="fold fold--inline">
+                    <summary>İmameye gravür ekle <span class="muted">— ücretsiz</span></summary>
+                    <div class="fold__body">
+                        <label class="visually-hidden" for="engrave">Gravür metni</label>
+                        <input class="field__input" type="text" id="engrave" data-engrave-input
+                               maxlength="14" placeholder="Örn. 1968" autocomplete="off" />
+                        <p class="field__counter"><span data-engrave-count>0</span>/14</p>
+                        <p class="field__hint">Elle kazınır, iki iş günü ekler. Gravürlü ürünler iade alınmaz.</p>
+                    </div>
+                </details>
+
+                <p class="buy__note">
+                    2.500 ₺ üzeri kargo bedava ·
+                    <a href="https://wa.me/905551112233?text=@Uri.EscapeDataString($"Merhaba, {p.Name} ({p.Sku}) hakkında bilgi almak istiyorum.")"
+                       target="_blank" rel="noopener">WhatsApp'tan sor</a>
+                </p>
+            </div>
+
+            <!-- Sekme yerine katlanır bölümler -->
+            <div class="folds">
+                <details class="fold">
+                    <summary>Bakımı</summary>
+                    <div class="fold__body">
+                        <p>@p.CareNote</p>
+                        <p>
+                            İpi gevşediğinde atölyeye getirin ya da kargolayın; ilk yıl içinde
+                            ip değişimi ücretsiz.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="fold">
+                    <summary>Kargo ve iade</summary>
+                    <div class="fold__body">
+                        <p>
+                            16.00'ya kadar verilen siparişler aynı gün kargoya verilir. İstanbul içi
+                            ertesi gün, diğer illere 2–3 iş günü.
+                        </p>
+                        <p>
+                            Kesesi ve etiketi dururken 14 gün içinde iade alıyoruz. Gravür yaptırılan
+                            parçalar iade kapsamı dışında.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="fold">
+                    <summary>Nasıl yapıldı</summary>
+                    <div class="fold__body">
+                        <p>
+                            Bu parçayı @p.MasterName çevirdi. Dizim ve imame işçiliği Kalpakçılar
+                            Caddesi'ndeki tezgâhta yapıldı.
+                        </p>
+                        <p><a href="/atolye">Atölyeyi gör →</a></p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</article>
+
+<!-- ================================================== BENZER PARÇALAR -->
+<section class="section section--tight" aria-labelledby="relTitle">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Yakın ölçüler</span>
+                <h2 id="relTitle">Benzer parçalar</h2>
+            </div>
+            <a class="btn btn--quiet" href="/koleksiyon?malzeme=@p.Material">@Labels.Of(p.Material) hepsi →</a>
+        </div>
+        <div class="grid-products">
+            @foreach (var r in Model.Related)
+            {
+                @await Html.PartialAsync("_ProductCard", r)
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ MOBİL SABİT ALT BAR -->
+<div class="buybar" data-buybar>
+    <div class="buybar__price">
+        <span class="mono buybar__label">@p.SpecLine</span>
+        <span class="buybar__value">@p.PriceText</span>
+    </div>
+    @if (p.InStock)
+    {
+        <button class="btn btn--ghost buybar__add" type="button" data-add-to-cart="@p.Id"
+                aria-label="Sepete ekle">Sepete</button>
+        <button class="btn btn--primary" type="button" data-buy-now="@p.Id">Hemen al</button>
+    }
+    else
+    {
+        <button class="btn btn--primary" type="button" disabled>Tükendi</button>
+    }
+</div>
+
+<!-- =================================================== BÜYÜTEÇ KATMANI -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel büyüteci" aria-hidden="true">
+    <button class="lightbox__close icon-btn" type="button" data-lightbox-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+        </svg>
+    </button>
+
+    @if (images.Length > 1)
+    {
+        <button class="lightbox__nav lightbox__nav--prev icon-btn" type="button" data-lightbox-prev aria-label="Önceki görsel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m15 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+        <button class="lightbox__nav lightbox__nav--next icon-btn" type="button" data-lightbox-next aria-label="Sonraki görsel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="m9 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    }
+
+    <div class="lightbox__stage" data-lightbox-stage>
+        <img class="lightbox__img" data-lightbox-img src="" alt="" draggable="false" />
+    </div>
+
+    <p class="lightbox__hint mono" data-lightbox-hint></p>
+</div>
+
+@section Scripts {
+    <script defer src="~/js/gallery.js" asp-append-version="true"></script>
+}

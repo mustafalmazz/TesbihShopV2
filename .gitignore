@@ -1,0 +1,58 @@
+# ---- Derleme çıktıları ----
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Bb]in/
+[Oo]bj/
+
+# ---- Visual Studio ----
+.vs/
+*.user
+*.suo
+*.userprefs
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# ---- Rider / VS Code ----
+.idea/
+*.sln.iml
+.vscode/*
+!.vscode/extensions.json
+
+# ---- .NET ----
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+.dotnet/
+*.received.*
+
+# ---- Yayın ----
+publish/
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+*.azurePubxml
+
+# ---- Yerel ayarlar ve gizli bilgiler ----
+appsettings.Development.local.json
+appsettings.*.local.json
+secrets.json
+*.env
+
+# ---- İşletim sistemi ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ---- Loglar ----
+*.log
+logs/

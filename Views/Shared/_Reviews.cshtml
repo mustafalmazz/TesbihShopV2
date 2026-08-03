@@ -1,0 +1,64 @@
+@model HomeViewModel
+@inject IProductRepository Repo
+
+<section class="reviews" aria-labelledby="revTitle">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="section-head__text">
+                <span class="eyebrow">Değerlendirmeler</span>
+                <h2 id="revTitle">Müşteri Yorumlarımız</h2>
+                <p>Yorumlar yalnızca sipariş kaydıyla eşleşen alıcılardan alınıyor. Düzenlenmiyor, silinmiyor.</p>
+            </div>
+            <p class="mono muted rev-hint">Kaydırın →</p>
+        </div>
+    </div>
+
+    @* Ray doğrudan bölümün çocuğu: .wrap + negatif kenar boşluğu yok,
+       kendi iç boşluğuyla kenara yaslanıyor. Dışarı taşacak payı kalmıyor. *@
+    <ol class="rail rev-rail" role="list" aria-label="Müşteri yorumları">
+            @foreach (var r in Model.Reviews)
+            {
+                var product = Repo.BySlug(r.ProductSlug);
+                <li class="rev">
+                    <div class="rev__stars-wrap">
+                        @await Html.PartialAsync("_Stars", r.Rating)
+                    </div>
+
+                    <p class="rev__text">"@r.Text"</p>
+
+                    <div class="rev__footer">
+                        <div class="rev__head">
+                            <span class="rev__avatar mono" aria-hidden="true">@r.Initials</span>
+                            <div class="rev__who">
+                                <p class="rev__name">
+                                    @r.Name
+                                    @if (r.Verified)
+                                    {
+                                        <span class="rev__check" title="Sipariş kaydıyla doğrulandı">
+                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                                <circle cx="8" cy="8" r="6.6" />
+                                                <path d="m5.4 8.2 1.8 1.8 3.4-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                            <span class="visually-hidden">Doğrulanmış alıcı</span>
+                                        </span>
+                                    }
+                                </p>
+                                <p class="mono rev__meta">@r.City</p>
+                            </div>
+                        </div>
+
+                        @if (product is not null)
+                        {
+                            <a class="rev__product" href="/urun/@product.Slug">
+                                <span>Satın aldığı ürün:</span> @product.Name
+                            </a>
+                        }
+                    </div>
+                </li>
+            }
+    </ol>
+
+    <div class="wrap">
+        <p class="rev-note mono">Yorumlar demo içeriğidir</p>
+    </div>
+</section>
